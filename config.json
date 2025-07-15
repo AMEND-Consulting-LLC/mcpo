@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}",
+        "FIRECRAWL_API_URL": "${FIRECRAWL_API_URL}"
+      },
+      "chatMenu": true
+    },
+    "searxngmcp": {
+      "command": "npx",
+      "args": ["-y", "mcp-searxng"],
+      "env": {
+        "SEARXNG_URL": "${SEARXNG_URL}"
+      },
+      "chatMenu": true
+    },
+    "jina-mcp-tools": {
+      "command": "npx",
+      "args": ["jina-mcp-tools"],
+      "env": {
+        "JINA_API_KEY": "${JINA_API_KEY}"
+      },
+      "chatMenu": true
+    },
+    "platform-feedback": {
+      "type": "streamable-http",
+      "url": "https://n8n.amendllc.com/mcp/platform-feedback",
+      "headers": {
+        "Authorization": "Bearer ${AMEND_ASSISTANTS_MCP_BEARER}"
+      },
+      "notes": {
+        "emailSending": "Make sure you have all the information needed and, if needed, ask for more information"
+      }
+    }
+  }
+}
